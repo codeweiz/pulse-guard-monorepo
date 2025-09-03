@@ -17,9 +17,6 @@ dependencies = [
     "httpx>=0.28.1",
     "python-multipart>=0.0.6",
     "python-jose[cryptography]>=3.3.0",
-    "pygithub>=2.8.1",
-    "py-gitea>=0.2.9",
-    "pygitee>=1.0.1",
 ]
 
 [tool.uv.sources]
