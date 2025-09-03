@@ -222,7 +222,7 @@ class PullRequest(BaseModel):
 
 
 class FilePatch(BaseModel):
-    """文件补丁信息"""
+    """Gitee 文件补丁信息模型"""
 
     diff: Optional[str] = Field(None, description="diff 差异内容")
 
@@ -244,7 +244,7 @@ class FilePatch(BaseModel):
 
 
 class PullRequestFile(BaseModel):
-    """PR 文件变更项"""
+    """Gitee PR 文件变更项模型"""
 
     sha: str = Field(..., description="文件对应的 commit sha 值")
 
@@ -266,7 +266,7 @@ class PullRequestFile(BaseModel):
 
 
 class CommitUserInfo(BaseModel):
-    """Gitee 提交人或提交者在 commit 对象里的信息"""
+    """Gitee 提交人或提交者在 commit 对象里的信息模型"""
 
     name: str = Field(..., description="用户名称")
 
@@ -276,7 +276,7 @@ class CommitUserInfo(BaseModel):
 
 
 class CommitDetail(BaseModel):
-    """Gitee Commit 内部提交详情"""
+    """Gitee Commit 内部提交详情模型"""
 
     url: str = Field(..., description="commit API 地址")
 
@@ -290,7 +290,7 @@ class CommitDetail(BaseModel):
 
 
 class CommitAuthor(BaseModel):
-    """Gitee 提交关联的用户"""
+    """Gitee 提交关联的用户模型"""
 
     id: int = Field(..., description="用户 ID")
 
@@ -328,7 +328,7 @@ class CommitAuthor(BaseModel):
 
 
 class ParentCommit(BaseModel):
-    """Gitee 父提交信息"""
+    """Gitee 父提交信息模型"""
 
     url: str = Field(..., description="父提交 API 地址")
 
@@ -358,7 +358,7 @@ class CommitItem(BaseModel):
 
 
 class FileLinks(BaseModel):
-    """文件关联链接"""
+    """Gitee 文件关联链接模型"""
 
     self: str = Field(..., description="文件 API 地址")
 
@@ -394,7 +394,7 @@ class FileContent(BaseModel):
 
 
 class Webhook(BaseModel):
-    """Gitee Webhook 配置信息"""
+    """Gitee Webhook 配置信息模型"""
 
     id: int = Field(..., description="Webhook 唯一标识 ID")
 

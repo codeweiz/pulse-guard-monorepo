@@ -46,7 +46,7 @@ class User(BaseModel):
 
 
 class Repo(BaseModel):
-    """GitHub REPO 模型"""
+    """GitHub 仓库模型"""
 
     id: int = Field(..., description="仓库唯一 ID")
 
@@ -130,7 +130,7 @@ class BranchRef(BaseModel):
 
 
 class CommitUserInfo(BaseModel):
-    """提交者/作者信息"""
+    """GitHub 提交者/作者信息模型"""
 
     name: str = Field(..., description="提交者/作者姓名")
     email: str = Field(..., description="提交者/作者邮箱")
@@ -138,7 +138,7 @@ class CommitUserInfo(BaseModel):
 
 
 class CommitTree(BaseModel):
-    """提交记录树"""
+    """GitHub 提交记录树模型"""
 
     url: str = Field(..., description="对应树对象的 API 地址")
 
@@ -146,7 +146,7 @@ class CommitTree(BaseModel):
 
 
 class CommitVerification(BaseModel):
-    """提交验证"""
+    """GitHub 提交验证模型"""
 
     verified: bool = Field(..., description="是否已验证签名")
 
@@ -160,7 +160,7 @@ class CommitVerification(BaseModel):
 
 
 class CommitDetail(BaseModel):
-    """提交详情"""
+    """GitHub 提交详情模型"""
 
     url: str = Field(..., description="Commit 的 API 地址")
 
@@ -178,7 +178,7 @@ class CommitDetail(BaseModel):
 
 
 class CommitItem(BaseModel):
-    """提交记录"""
+    """GitHub 提交记录模型"""
 
     url: str = Field(..., description="commit 的 API 地址")
 
@@ -202,7 +202,7 @@ class CommitItem(BaseModel):
 
 
 class FileLinks(BaseModel):
-    """GitHub 文件链接"""
+    """GitHub 文件链接模型"""
 
     git: str = Field(..., description="指向 Git Blob API 的链接")
 
@@ -212,7 +212,7 @@ class FileLinks(BaseModel):
 
 
 class FileContent(BaseModel):
-    """GitHub 文件内容"""
+    """GitHub 文件内容模型"""
 
     type: str = Field(..., description="条目的类型，例如 'file' 或 'dir'")
 
@@ -354,7 +354,7 @@ class PullRequestFile(BaseModel):
 
 
 class WebhookConfig(BaseModel):
-    """webhook 配置"""
+    """GitHub webhook 配置模型"""
 
     content_type: Optional[str] = Field(
         None, description="Webhook 请求的内容类型 (如 json, form)"
@@ -368,7 +368,7 @@ class WebhookConfig(BaseModel):
 
 
 class WebhookLastResponse(BaseModel):
-    """webhook 最近一次响应"""
+    """GitHub webhook 最近一次响应模型"""
 
     code: Optional[int] = Field(None, description="最近一次请求的 HTTP 状态码")
 
@@ -378,7 +378,7 @@ class WebhookLastResponse(BaseModel):
 
 
 class Webhook(BaseModel):
-    """webhook"""
+    """GitHub webhook 模型"""
 
     id: int = Field(..., description="Webhook 唯一 ID")
 
