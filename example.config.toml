@@ -26,6 +26,30 @@ pool_recycle = 3600
 # 是否打印SQL语句
 echo = false
 
+[gitea]
+# Gitea 基础 URL
+base_url = ""
+# Gitea 令牌
+token = ""
+# Gitea webhook secret
+webhook_secret = ""
+
+[gitee]
+# Gitee 基础 URL
+base_url = "https://gitee.com/api/v5"
+# Gitee 令牌
+token = ""
+# Gitee webhook secret
+webhook_secret = ""
+
+[github]
+# GitHub 基础 URL
+base_url = "https://api.github.com"
+# GitHub 令牌
+token = ""
+# GitHub webhook secret
+webhook_secret = ""
+
 [langsmith]
 # 是否开启 LangSmith Tracing
 tracing = false
