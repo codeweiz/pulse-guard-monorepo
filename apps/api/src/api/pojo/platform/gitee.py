@@ -250,7 +250,9 @@ class PullRequestFile(BaseModel):
 
     filename: str = Field(..., description="文件全路径名")
 
-    status: Optional[str] = Field(None, description="文件状态 (added/modified/deleted 等)")
+    status: Optional[str] = Field(
+        None, description="文件状态 (added/modified/deleted 等)"
+    )
 
     additions: str = Field(..., description="新增行数")
 
@@ -260,6 +262,160 @@ class PullRequestFile(BaseModel):
 
     raw_url: str = Field(..., description="文件原始内容下载地址")
 
-    patch: Optional[FilePatch] = Field(
-        None, description="文件 diff 补丁信息"
+    patch: Optional[FilePatch] = Field(None, description="文件 diff 补丁信息")
+
+
+class CommitUserInfo(BaseModel):
+    """Gitee 提交人或提交者在 commit 对象里的信息"""
+
+    name: str = Field(..., description="用户名称")
+
+    email: str = Field(..., description="用户邮箱")
+
+    date: str = Field(..., description="提交时间")
+
+
+class CommitDetail(BaseModel):
+    """Gitee Commit 内部提交详情"""
+
+    url: str = Field(..., description="commit API 地址")
+
+    author: CommitUserInfo = Field(..., description="提交作者信息")
+
+    committer: CommitUserInfo = Field(..., description="提交者信息")
+
+    message: str = Field(..., description="提交信息")
+
+    comment_count: int = Field(..., description="评论数")
+
+
+class CommitAuthor(BaseModel):
+    """Gitee 提交关联的用户"""
+
+    id: int = Field(..., description="用户 ID")
+
+    login: str = Field(..., description="用户登录名")
+
+    name: Optional[str] = Field(None, description="用户姓名")
+
+    avatar_url: str = Field(..., description="用户头像 URL")
+
+    url: str = Field(..., description="用户 API 地址")
+
+    html_url: str = Field(..., description="用户主页地址")
+
+    type: str = Field(..., description="用户类型")
+
+    remark: Optional[str] = Field(None, description="备注")
+
+    followers_url: Optional[str] = Field(None, description="粉丝 API 地址")
+
+    following_url: Optional[str] = Field(None, description="关注 API 地址")
+
+    gists_url: Optional[str] = Field(None, description="Gist API 地址")
+
+    starred_url: Optional[str] = Field(None, description="Star API 地址")
+
+    subscriptions_url: Optional[str] = Field(None, description="订阅 API 地址")
+
+    organizations_url: Optional[str] = Field(None, description="组织 API 地址")
+
+    repos_url: Optional[str] = Field(None, description="仓库 API 地址")
+
+    events_url: Optional[str] = Field(None, description="事件 API 地址")
+
+    received_events_url: Optional[str] = Field(None, description="接收事件 API 地址")
+
+
+class ParentCommit(BaseModel):
+    """Gitee 父提交信息"""
+
+    url: str = Field(..., description="父提交 API 地址")
+
+    sha: str = Field(..., description="父提交 SHA")
+
+    shas: List[str] = Field(..., description="父提交 SHA 列表")
+
+
+class CommitItem(BaseModel):
+    """Gitee PR Commit 模型"""
+
+    url: str = Field(..., description="commit API 地址")
+
+    sha: str = Field(..., description="commit SHA 值")
+
+    html_url: str = Field(..., description="commit 网页地址")
+
+    comments_url: str = Field(..., description="评论 API 地址")
+
+    commit: CommitDetail = Field(..., description="提交详情")
+
+    author: Optional[CommitAuthor] = Field(None, description="提交作者用户信息")
+
+    committer: Optional[CommitAuthor] = Field(None, description="提交者用户信息")
+
+    parents: ParentCommit = Field(..., description="父提交信息")
+
+
+class FileLinks(BaseModel):
+    """文件关联链接"""
+
+    self: str = Field(..., description="文件 API 地址")
+
+    html: str = Field(..., description="文件网页 URL")
+
+
+class FileContent(BaseModel):
+    """Gitee 文件内容模型"""
+
+    type: str = Field(..., description="对象类型（file/dir/submodule/symlink）")
+
+    encoding: Optional[str] = Field(None, description="内容编码方式（如 base64）")
+
+    size: int = Field(..., description="文件大小（字节数）")
+
+    name: str = Field(..., description="文件名")
+
+    path: str = Field(..., description="文件路径")
+
+    content: Optional[str] = Field(
+        None, description="文件内容（通常为 base64 编码，需要解码）"
     )
+
+    sha: str = Field(..., description="文件对应的 SHA 值")
+
+    url: str = Field(..., description="文件 API 地址")
+
+    html_url: str = Field(..., description="文件 web 地址")
+
+    download_url: Optional[str] = Field(None, description="文件原始下载地址")
+
+    links: FileLinks = Field(..., alias="_links", description="关联链接集合")
+
+
+class Webhook(BaseModel):
+    """Gitee Webhook 配置信息"""
+
+    id: int = Field(..., description="Webhook 唯一标识 ID")
+
+    url: str = Field(..., description="Webhook 回调地址")
+
+    password: Optional[str] = Field(None, description="Webhook 密码/secret")
+
+    result: Optional[str] = Field(None, description="上次请求返回的结果内容")
+
+    result_code: Optional[int] = Field(None, description="上次请求返回的 HTTP 状态码")
+
+    project_id: int = Field(..., description="Webhook 绑定的项目 ID")
+
+    created_at: str = Field(..., description="Webhook 创建时间")
+
+    push_events: bool = Field(..., description="是否触发 push 事件")
+
+    tag_push_events: bool = Field(..., description="是否触发 tag push 事件")
+
+    issues_events: bool = Field(..., description="是否触发 issue 事件")
+
+    note_events: bool = Field(..., description="是否触发 note 评论 事件")
+
+    merge_requests_events: bool = Field(..., description="是否触发 merge request 事件")

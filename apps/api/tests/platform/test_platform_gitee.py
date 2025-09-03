@@ -14,8 +14,8 @@ class TestPlatformGitee(unittest.TestCase):
         self.test_owner = "sh_chances"
         self.test_repo = "pulse-guard"
         self.test_pr_number = 3
-        self.test_file_name = "README"
-        self.test_ref = "7044a8a032e85b6ab611033b2ac8af7ce85805b2"
+        self.test_file_name = "Makefile"
+        self.test_ref = "ea1bedc646ef55fcb29fb92719aebd7ac522d929"
 
     def test_request(self):
         """测试访问 Gitee 的仓库信息"""
@@ -67,5 +67,5 @@ class TestPlatformGitee(unittest.TestCase):
     def test_get_webhooks(self):
         """测试获取 webhook 列表"""
         gitee_platform = get_git_platform(platform_name=PLATFORM_GITEE)
-        resp = gitee_platform.get_webhooks(repo_name="codeweiz/pulse-guard")
+        resp = gitee_platform.get_webhooks(repo_name="sh_chances/pulse-guard")
         logger.info(resp)

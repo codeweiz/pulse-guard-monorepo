@@ -1,3 +1,4 @@
+import base64
 from typing import Any, Dict, List
 
 import requests
@@ -5,7 +6,8 @@ from api.constant.platform import PLATFORM_GITEE
 from api.constant.rest import REST_METHOD_GET
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
-from api.pojo.platform.gitee import PullRequest, PullRequestFile
+from api.pojo.platform.gitee import (CommitItem, FileContent, PullRequest,
+                                     PullRequestFile, Webhook)
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
 from pydantic import BaseModel
@@ -56,12 +58,43 @@ class GiteeGitPlatform(GitPlatform):
 
         return [PullRequestFile.model_validate(item) for item in response]
 
-    def get_pr_commits(self, repo_name: str, pr_number: int) -> List[BaseModel]:
-        pass
+    def get_pr_commits(self, repo_name: str, pr_number: int) -> List[CommitItem]:
+        """获取 Pull Request 相关提交记录"""
 
-    def get_file_content(self, repo_name: str, file_path: str, ref: str) -> BaseModel:
-        pass
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/pulls/{pr_number}/commits",
+            )
+        )
+
+        return [CommitItem.model_validate(item) for item in response]
+
+    def get_file_content(self, repo_name: str, file_path: str, ref: str) -> FileContent:
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/contents/{file_path}",
+                params={"ref": ref},
+            )
+        )
+
+        file_content = FileContent.model_validate(response)
+        if file_content.content:
+            file_content.content = base64.b64decode(file_content.content).decode(
+                "utf-8"
+            )
+
+        return file_content
 
     def get_webhooks(self, repo_name: str) -> List[BaseModel]:
         """获取 webhook 列表"""
-        pass
+
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/hooks",
+            )
+        )
+
+        return [Webhook.model_validate(item) for item in response]
