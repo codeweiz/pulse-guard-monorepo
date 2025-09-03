@@ -1,0 +1,15 @@
+.idea
+**/workspace.xml
+uv.lock
+*.egg-info
+**/*.log
+
+.vscode/
+
+.config.toml
+models
+models.zip
+images
+
+.claude
+nohup.out
