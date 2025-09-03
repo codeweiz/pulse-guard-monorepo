@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .routers import search
+from .routers import webhook
 
 
 @asynccontextmanager
@@ -34,7 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(search.router, prefix="/api/v1/search", tags=["搜索"])
+app.include_router(webhook.router, prefix="/api/v1/webhook", tags=["回调"])
 
 
 @app.exception_handler(APIException)
