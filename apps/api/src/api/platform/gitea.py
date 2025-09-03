@@ -1,13 +1,12 @@
 from typing import Any, Dict, List
 
 import requests
-from pydantic import BaseModel
-
 from api.constant.platform import PLATFORM_GITEA
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
+from pydantic import BaseModel
 
 
 @register_platform(PLATFORM_GITEA)
@@ -21,7 +20,6 @@ class GiteeGitPlatform(GitPlatform):
     def request(self, request: GitPlatformRequest) -> Dict[str, Any]:
         url = f"{self.base_url}{request.endpoint}"
         headers = {
-            **request.headers,
             "Accept": "application/vnd.github.v3+json",
             "Authorization": f"token {self.token}",
         }

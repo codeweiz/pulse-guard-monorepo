@@ -1,13 +1,14 @@
 from typing import Any, Dict, List
 
 import requests
-from pydantic import BaseModel
-
 from api.constant.platform import PLATFORM_GITEE
+from api.constant.rest import REST_METHOD_GET
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
+from api.pojo.platform.gitee import PullRequest
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
+from pydantic import BaseModel
 
 
 @register_platform(PLATFORM_GITEE)
@@ -20,27 +21,40 @@ class GiteeGitPlatform(GitPlatform):
 
     def request(self, request: GitPlatformRequest) -> Dict[str, Any]:
         url = f"{self.base_url}{request.endpoint}"
-        headers = {
-            **request.headers,
-            "Accept": "application/vnd.github.v3+json",
-            "Authorization": f"token {self.token}",
-        }
+        headers = {"Content-Type": "application/json", "Accept": "application/json"}
+        params = {"access_token": self.token}
+        if request.params:
+            params.update(request.params)
 
         resp = requests.request(
             method=request.method,
             url=url,
-            params=request.params,
+            params=params,
             json=request.data,
             headers=headers,
         )
         resp.raise_for_status()
         return resp.json()
 
-    def get_pr_info(self, repo_name: str, pr_number: int) -> BaseModel:
-        pass
+    def get_pr_info(self, repo_name: str, pr_number: int) -> PullRequest:
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/pulls/{pr_number}",
+            )
+        )
 
-    def get_pr_files(self, repo_name: str, pr_number: int) -> List[BaseModel]:
-        pass
+        return PullRequest.model_validate(response)
+
+    def get_pr_files(self, repo_name: str, pr_number: int) -> Any:
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/pulls/{pr_number}/files",
+            )
+        )
+
+        return response
 
     def get_pr_commits(self, repo_name: str, pr_number: int) -> List[BaseModel]:
         pass

@@ -31,7 +31,8 @@ class TestPlatformGithub(unittest.TestCase):
         """测试获取 Git Pull Request 信息"""
         github_platform = get_git_platform(platform_name=PLATFORM_GITHUB)
         resp = github_platform.get_pr_info(
-            repo_name=f"{self.test_owner}/{self.test_repo}", pr_number=self.test_pr_number
+            repo_name=f"{self.test_owner}/{self.test_repo}",
+            pr_number=self.test_pr_number,
         )
         logger.info(resp)
 
@@ -39,7 +40,8 @@ class TestPlatformGithub(unittest.TestCase):
         """测试获取 Git Pull Request files 信息"""
         github_platform = get_git_platform(platform_name=PLATFORM_GITHUB)
         resp = github_platform.get_pr_files(
-            repo_name=f"{self.test_owner}/{self.test_repo}", pr_number=self.test_pr_number
+            repo_name=f"{self.test_owner}/{self.test_repo}",
+            pr_number=self.test_pr_number,
         )
         logger.info(resp)
 
@@ -47,7 +49,8 @@ class TestPlatformGithub(unittest.TestCase):
         """测试获取 Git Pull Request commits 信息"""
         github_platform = get_git_platform(platform_name=PLATFORM_GITHUB)
         resp = github_platform.get_pr_commits(
-            repo_name=f"{self.test_owner}/{self.test_repo}", pr_number=self.test_pr_number
+            repo_name=f"{self.test_owner}/{self.test_repo}",
+            pr_number=self.test_pr_number,
         )
         logger.info(resp)
 
@@ -64,5 +67,5 @@ class TestPlatformGithub(unittest.TestCase):
     def test_get_webhooks(self):
         """测试获取 webhook 列表"""
         github_platform = get_git_platform(platform_name=PLATFORM_GITHUB)
-        resp = github_platform.get_webhooks(repo_name=f"codeweiz/pulse-guard")
+        resp = github_platform.get_webhooks(repo_name="codeweiz/pulse-guard")
         logger.info(resp)

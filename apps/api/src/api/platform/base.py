@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, List
 
 from api.pojo.rest.base import GitPlatformRequest
-
 from pydantic import BaseModel
 
 

@@ -2,16 +2,12 @@ import base64
 from typing import Any, Dict, List
 
 import requests
-
 from api.constant.platform import PLATFORM_GITHUB
-from api.constant.rest import REST_METHOD_GET, REST_METHOD_POST
+from api.constant.rest import REST_METHOD_GET
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
-from api.pojo.github.commit import CommitItem
-from api.pojo.github.file import FileContent
-from api.pojo.github.pull_request import PullRequest
-from api.pojo.github.pull_request_file import PullRequestFile
-from api.pojo.github.webhook import Webhook
+from api.pojo.platform.github import (CommitItem, FileContent, PullRequest,
+                                      PullRequestFile, Webhook)
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
 
@@ -92,7 +88,9 @@ class GithubGitPlatform(GitPlatform):
 
         file_content = FileContent.model_validate(response)
         if file_content.content:
-            file_content.content = base64.b64decode(file_content.content).decode("utf-8")
+            file_content.content = base64.b64decode(file_content.content).decode(
+                "utf-8"
+            )
 
         return file_content
 
