@@ -10,29 +10,29 @@ router = APIRouter()
 async def github(request: Request):
     """GitHub webhook"""
     try:
-        logger.info(f"GitHub webhook: {request}")
+        logger.info(f"GitHub webhook: {request.__dict__}")
         return BaseResponse.success_response(data=[])
     except Exception as e:
         logger.error(f"接收GitHub webhook失败: {e}")
         raise VectorStoreError(message="接收GitHub webhook失败", detail=str(e))
 
 
-@router.get("/gitee")
+@router.post("/gitee")
 async def gitee(request: Request):
     """Gitee webhook"""
     try:
-        logger.info(f"Gitee webhook: {request}")
+        logger.info(f"Gitee webhook: {request.__dict__}")
         return BaseResponse.success_response(data=[])
     except Exception as e:
         logger.error(f"接收Gitee webhook失败: {e}")
         raise VectorStoreError(message="接收Gitee webhook失败", detail=str(e))
 
 
-@router.get("/gitea")
+@router.post("/gitea")
 async def gitea(request: Request):
     """Gitea webhook"""
     try:
-        logger.info(f"Gitea webhook: {request}")
+        logger.info(f"Gitea webhook: {request.__dict__}")
         return BaseResponse.success_response(data=[])
     except Exception as e:
         logger.error(f"接收Gitea webhook失败: {e}")

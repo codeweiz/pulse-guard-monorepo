@@ -44,7 +44,7 @@ test-api:
 
 # 启动后端接口
 run-backend:
-	uv run uvicorn api.main:app --host localhost --port 8000 --reload
+	uv run uvicorn api.main:app --host 0.0.0.0 --port 8903 --reload
 
 # 启动 ngrok 反向代理
 ngrok:
