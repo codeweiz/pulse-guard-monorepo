@@ -1,6 +1,8 @@
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import requests
+from pydantic import BaseModel
+
 from api.constant.platform import PLATFORM_GITEE
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
@@ -34,5 +36,14 @@ class GiteeGitPlatform(GitPlatform):
         resp.raise_for_status()
         return resp.json()
 
-    def get_pr_info(self, repo_name: str, pr_number: int):
+    def get_pr_info(self, repo_name: str, pr_number: int) -> BaseModel:
+        pass
+
+    def get_pr_files(self, repo_name: str, pr_number: int) -> List[BaseModel]:
+        pass
+
+    def get_pr_commits(self, repo_name: str, pr_number: int) -> List[BaseModel]:
+        pass
+
+    def get_file_content(self, repo_name: str, file_path: str, ref: str) -> BaseModel:
         pass
