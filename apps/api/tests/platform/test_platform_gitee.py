@@ -13,7 +13,7 @@ class TestPlatformGitee(unittest.TestCase):
     def setUp(self):
         self.test_owner = "sh_chances"
         self.test_repo = "pulse-guard"
-        self.test_pr_number = 2
+        self.test_pr_number = 3
         self.test_file_name = "README"
         self.test_ref = "7044a8a032e85b6ab611033b2ac8af7ce85805b2"
 

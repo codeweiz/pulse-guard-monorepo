@@ -219,3 +219,47 @@ class PullRequest(BaseModel):
     )
 
     links: Links = Field(..., alias="_links", description="PR 链接资源集合")
+
+
+class FilePatch(BaseModel):
+    """文件补丁信息"""
+
+    diff: Optional[str] = Field(None, description="diff 差异内容")
+
+    new_path: Optional[str] = Field(None, description="新文件路径")
+
+    old_path: Optional[str] = Field(None, description="旧文件路径")
+
+    a_mode: Optional[str] = Field(None, description="旧文件权限模式")
+
+    b_mode: Optional[str] = Field(None, description="新文件权限模式")
+
+    new_file: bool = Field(..., description="是否为新文件")
+
+    renamed_file: bool = Field(..., description="是否为重命名文件")
+
+    deleted_file: bool = Field(..., description="是否为删除文件")
+
+    too_large: bool = Field(..., description="补丁是否过大无法显示")
+
+
+class PullRequestFile(BaseModel):
+    """PR 文件变更项"""
+
+    sha: str = Field(..., description="文件对应的 commit sha 值")
+
+    filename: str = Field(..., description="文件全路径名")
+
+    status: Optional[str] = Field(None, description="文件状态 (added/modified/deleted 等)")
+
+    additions: str = Field(..., description="新增行数")
+
+    deletions: str = Field(..., description="删除行数")
+
+    blob_url: str = Field(..., description="文件在代码托管平台中的浏览地址")
+
+    raw_url: str = Field(..., description="文件原始内容下载地址")
+
+    patch: Optional[FilePatch] = Field(
+        None, description="文件 diff 补丁信息"
+    )

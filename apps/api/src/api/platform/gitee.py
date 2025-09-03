@@ -5,7 +5,7 @@ from api.constant.platform import PLATFORM_GITEE
 from api.constant.rest import REST_METHOD_GET
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
-from api.pojo.platform.gitee import PullRequest
+from api.pojo.platform.gitee import PullRequest, PullRequestFile
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
 from pydantic import BaseModel
@@ -46,7 +46,7 @@ class GiteeGitPlatform(GitPlatform):
 
         return PullRequest.model_validate(response)
 
-    def get_pr_files(self, repo_name: str, pr_number: int) -> Any:
+    def get_pr_files(self, repo_name: str, pr_number: int) -> List[PullRequestFile]:
         response = self.request(
             GitPlatformRequest(
                 method=REST_METHOD_GET,
@@ -54,7 +54,7 @@ class GiteeGitPlatform(GitPlatform):
             )
         )
 
-        return response
+        return [PullRequestFile.model_validate(item) for item in response]
 
     def get_pr_commits(self, repo_name: str, pr_number: int) -> List[BaseModel]:
         pass
