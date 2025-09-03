@@ -32,3 +32,8 @@ class GitPlatform(ABC):
     def get_file_content(self, repo_name: str, file_path: str, ref: str) -> BaseModel:
         """获取文件内容"""
         pass
+
+    @abstractmethod
+    def get_webhooks(self, repo_name: str) -> List[BaseModel]:
+        """获取 webhook 列表"""
+        pass

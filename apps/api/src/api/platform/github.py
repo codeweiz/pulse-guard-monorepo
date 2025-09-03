@@ -4,13 +4,14 @@ from typing import Any, Dict, List
 import requests
 
 from api.constant.platform import PLATFORM_GITHUB
-from api.constant.rest import REST_METHOD_GET
+from api.constant.rest import REST_METHOD_GET, REST_METHOD_POST
 from api.platform.base import GitPlatform
 from api.platform.factory import register_platform
 from api.pojo.github.commit import CommitItem
 from api.pojo.github.file import FileContent
 from api.pojo.github.pull_request import PullRequest
 from api.pojo.github.pull_request_file import PullRequestFile
+from api.pojo.github.webhook import Webhook
 from api.pojo.rest.base import GitPlatformRequest
 from common.config import appConfig
 
@@ -94,3 +95,15 @@ class GithubGitPlatform(GitPlatform):
             file_content.content = base64.b64decode(file_content.content).decode("utf-8")
 
         return file_content
+
+    def get_webhooks(self, repo_name: str) -> List[Webhook]:
+        """获取 webhook 列表"""
+
+        response = self.request(
+            GitPlatformRequest(
+                method=REST_METHOD_GET,
+                endpoint=f"/repos/{repo_name}/hooks",
+            )
+        )
+
+        return [Webhook.model_validate(item) for item in response]

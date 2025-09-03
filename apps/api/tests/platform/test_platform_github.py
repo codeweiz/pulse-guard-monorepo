@@ -60,3 +60,9 @@ class TestPlatformGithub(unittest.TestCase):
             ref=self.test_ref,
         )
         logger.info(resp)
+
+    def test_get_webhooks(self):
+        """测试获取 webhook 列表"""
+        github_platform = get_git_platform(platform_name=PLATFORM_GITHUB)
+        resp = github_platform.get_webhooks(repo_name=f"codeweiz/pulse-guard")
+        logger.info(resp)
